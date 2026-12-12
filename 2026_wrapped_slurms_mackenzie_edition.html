@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Wrapped: Slurms Mackenzie Edition</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Syne & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'mesh-1': 'meshFloat1 14s ease-in-out infinite',
+            'mesh-2': 'meshFloat2 17s ease-in-out infinite',
+            'mesh-3': 'meshFloat3 19s ease-in-out infinite',
+            'eq-1': 'eqBar 0.55s ease-in-out infinite alternate',
+            'eq-2': 'eqBar 0.40s ease-in-out infinite alternate 0.15s',
+            'eq-3': 'eqBar 0.65s ease-in-out infinite alternate 0.05s',
+            'eq-4': 'eqBar 0.48s ease-in-out infinite alternate 0.25s',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'float-gentle': 'floatGentle 3.8s ease-in-out infinite',
+            'title-pop': 'titlePopIn 0.58s cubic-bezier(0.16, 1.35, 0.3, 1) forwards',
+            'content-rise': 'contentRiseIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          },
+          keyframes: {
+            meshFloat1: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(28px, -34px) scale(1.12)' },
+            },
+            meshFloat2: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(-32px, 26px) scale(1.15)' },
+            },
+            meshFloat3: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(20px, 28px) scale(0.92)' },
+            },
+            eqBar: {
+              '0%': { height: '4px' },
+              '100%': { height: '16px' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.88', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.03)' },
+            },
+            floatGentle: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            titlePopIn: {
+              '0%': { opacity: '0', transform: 'scale(0.65) translateY(32px) rotate(-2.5deg)' },
+              '70%': { opacity: '1', transform: 'scale(1.04) translateY(-4px) rotate(0.5deg)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0px) rotate(0deg)' },
+            },
+            contentRiseIn: {
+              '0%': { opacity: '0', transform: 'translateY(24px) scale(0.96)' },
+              '100%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      background-color: #050508;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       iOS 26 LIQUID GLASS SYSTEM (Refractive, Translucent, Specular Rim)
+       ===================================================================== */
+    .liquid-frame {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.09) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.42);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.34);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.78),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.52);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.40);
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .liquid-card-deep {
+      background: linear-gradient(145deg, rgba(15, 18, 28, 0.62) 0%, rgba(10, 12, 20, 0.46) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .liquid-pill {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.09) 100%);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-top: 1px solid rgba(255, 255, 255, 0.55);
+      border-left: 1px solid rgba(255, 255, 255, 0.40);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .liquid-pill:hover {
+      transform: translateY(-2px) scale(1.015);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
+    }
+
+    .liquid-pill:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .liquid-btn-spotify {
+      background: linear-gradient(135deg, rgba(29, 185, 84, 0.94) 0%, rgba(16, 185, 129, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.72);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        0 12px 32px rgba(29, 185, 84, 0.48),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .liquid-btn-spotify:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 38px rgba(29, 185, 84, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .liquid-btn-spotify:active {
+      transform: scale(0.98);
+    }
+
+    /* Album Art Specular Sheen */
+    .album-sheen {
+      position: relative;
+      overflow: hidden;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+    }
+    .album-sheen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.04) 42%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* Discrete Slide Visibility & Entrance Animation */
+    .story-slide {
+      display: none;
+      opacity: 0;
+    }
+
+    .story-slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .story-slide.active .kinetic-enter {
+      animation: titlePopIn 0.58s cubic-bezier(0.16, 1.35, 0.3, 1) forwards;
+    }
+
+    .story-slide.active .content-enter {
+      animation: contentRiseIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Halftone Dot Pattern Overlay (Authentic Spotify Wrapped Texture) */
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px);
+      background-size: 16px 16px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 92%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 92%);
+    }
+
+    /* Subtle Custom Scrollbar */
+    .story-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 9999px;
+    }
+
+    /* Text Legibility Over Vibrant Mesh */
+    .glass-text-shadow {
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.44);
+    }
+  </style>
+</head>
+<body class="h-[100dvh] w-screen flex items-center justify-center relative bg-[#050508]">
+
+  <!-- AMBIENT OUTER GLOW FOR TV / LAPTOP PROJECTION -->
+  <div id="outer-ambient" class="fixed inset-0 -z-20 transition-all duration-1000 opacity-50 blur-3xl bg-gradient-to-br from-[#1DB954] via-[#7C3AED] to-[#0EA5E9]"></div>
+
+  <!-- DESKTOP LEFT NAVIGATION BUTTON -->
+  <button onclick="prevSlide()" aria-label="Anterior" class="hidden md:flex fixed left-6 lg:left-12 z-30 w-12 h-12 rounded-full liquid-pill text-white items-center justify-center cursor-pointer">
+    <i class="fa-solid fa-chevron-left text-base"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- CENTERPIECE iOS 26 LIQUID GLASS STORY CONTAINER                       -->
+  <!-- ===================================================================== -->
+  <div id="story-frame" class="relative w-full h-[100dvh] sm:h-[94dvh] sm:max-h-[870px] sm:w-[445px] md:w-[475px] sm:rounded-[38px] overflow-hidden liquid-frame flex flex-col justify-between">
+
+    <!-- VIBRANT KINETIC SPOTIFY WRAPPED CANVAS + REFRACTIVE MESH LAYER -->
+    <div id="mesh-base" class="absolute inset-0 -z-10 transition-colors duration-700 bg-[#0B1021]">
+      <!-- Animated Kinetic Canvas (Morphing Ribbons, Waves & Floating Orbs) -->
+      <canvas id="kinetic-canvas" class="absolute inset-0 w-full h-full opacity-90 pointer-events-none"></canvas>
+
+      <!-- Refractive Color Blobs -->
+      <div id="blob-1" class="absolute -top-24 -left-20 w-80 h-80 rounded-full bg-[#1DB954]/55 blur-3xl animate-mesh-1 transition-colors duration-700 pointer-events-none"></div>
+      <div id="blob-2" class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-[#7C3AED]/60 blur-3xl animate-mesh-2 transition-colors duration-700 pointer-events-none"></div>
+      <div id="blob-3" class="absolute -bottom-24 left-8 w-80 h-80 rounded-full bg-[#06B6D4]/55 blur-3xl animate-mesh-3 transition-colors duration-700 pointer-events-none"></div>
+
+      <!-- Spotify Wrapped Halftone Dot Matrix & Specular Vignette -->
+      <div class="absolute inset-0 halftone-overlay opacity-45 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45 pointer-events-none"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TOP STORY HUD: 21 PROGRESS BARS + 2026 WRAPPED HEADER + EQUALIZER   -->
+    <!-- =================================================================== -->
+    <header class="relative z-30 px-4 pt-3.5 pb-2">
+      <!-- 21 Story Segmented Progress Bars -->
+      <div id="progress-grid" class="grid gap-[3px] mb-3" style="grid-template-columns: repeat(21, minmax(0, 1fr));" role="tablist" aria-label="Historias del Wrapped"></div>
+
+      <!-- Liquid Glass Header Bar with Custom Dachshund Emblem + 2026 WRAPPED -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Custom Dachshund Avatar Emblem -->
+          <div class="w-9 h-9 rounded-full liquid-pill p-1 flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#F59E0B]/40 to-[#7C3AED]/40" title="2026 Wrapped">
+            <svg viewBox="0 0 64 64" class="w-full h-full" aria-label="Perro Salchicha Emblem">
+              <circle cx="32" cy="32" r="30" fill="#92400E" />
+              <ellipse cx="14" cy="35" rx="6.5" ry="14" transform="rotate(14 14 35)" fill="#451A03" />
+              <ellipse cx="50" cy="35" rx="6.5" ry="14" transform="rotate(-14 50 35)" fill="#451A03" />
+              <circle cx="32" cy="31" r="16" fill="#B45309" />
+              <ellipse cx="32" cy="39" rx="9.5" ry="7" fill="#D97706" />
+              <ellipse cx="32" cy="36.5" rx="4" ry="2.6" fill="#09090B" />
+              <circle cx="25" cy="24" r="2.2" fill="#FBBF24" />
+              <circle cx="39" cy="24" r="2.2" fill="#FBBF24" />
+              <circle cx="25" cy="28" r="2.5" fill="#09090B" />
+              <circle cx="39" cy="28" r="2.5" fill="#09090B" />
+              <circle cx="25.8" cy="27.2" r="0.9" fill="#FFFFFF" />
+              <circle cx="39.8" cy="27.2" r="0.9" fill="#FFFFFF" />
+              <path d="M29 43 Q32 48 35 43" fill="#FB7185" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-xs uppercase tracking-wider text-white block glass-text-shadow">
+              2026 WRAPPED
+            </span>
+            <span class="font-mono text-[10px] text-[#CCFF00] font-bold block">
+              SLURMS MACKENZIE EDITION
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Pause / Play Auto-Advance Toggle -->
+          <button onclick="toggleStoryPause()" id="pause-btn" title="Pausar/Reanudar historia" class="w-8 h-8 rounded-full liquid-pill text-white flex items-center justify-center text-xs cursor-pointer">
+            <i id="pause-icon" class="fa-solid fa-pause"></i>
+          </button>
+
+          <!-- Web Audio Beat Equalizer Toggle -->
+          <button onclick="toggleMusic()" id="music-btn" title="Música de fondo" class="px-2.5 h-8 rounded-full liquid-pill text-white flex items-center gap-1.5 text-xs font-mono cursor-pointer">
+            <span id="eq-bars" class="flex items-end gap-[2px] h-3.5">
+              <span class="w-[2.5px] bg-white/50 rounded-full h-1.5"></span>
+              <span class="w-[2.5px] bg-white/50 rounded-full h-2.5"></span>
+              <span class="w-[2.5px] bg-white/50 rounded-full h-1.5"></span>
+            </span>
+            <span id="music-status" class="text-[10px] font-extrabold text-white/75">OFF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LEFT / RIGHT TAP ZONES FOR STORY NAVIGATION -->
+    <div onclick="prevSlide()" class="absolute top-20 bottom-14 left-0 w-9 z-20 cursor-pointer" title="Anterior"></div>
+    <div onclick="nextSlide()" class="absolute top-20 bottom-14 right-0 w-9 z-20 cursor-pointer" title="Siguiente"></div>
+
+    <!-- =================================================================== -->
+    <!-- 21 INTERACTIVE WRAPPED SLIDES                                       -->
+    <!-- =================================================================== -->
+    <main id="story-main" class="relative z-10 flex-grow px-5 py-2 flex flex-col justify-center overflow-y-auto story-scroll">
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 1: COVER — BIG KINETIC MOTION TITLE ONLY + START BUTTON     -->
+      <!-- ================================================================= -->
+      <section id="slide-1" class="story-slide active flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-7 sm:p-8 w-full flex flex-col items-center relative overflow-hidden kinetic-enter">
+          <div class="w-20 h-20 rounded-full liquid-pill flex items-center justify-center mb-5 animate-float-gentle bg-gradient-to-br from-[#1DB954]/35 to-[#CCFF00]/25">
+            <span class="text-4xl">🎉</span>
+          </div>
+
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#CCFF00] mb-4">
+            EDICIÓN ESPECIAL • 2026
+          </span>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-[42px] uppercase tracking-tight leading-[1.02] text-white mb-7 glass-text-shadow">
+            2026 Wrapped:
+            <span class="block text-[#CCFF00] mt-1.5">Slurms Mackenzie Edition</span>
+          </h1>
+
+          <button onclick="startWrappedExperience()" class="liquid-btn-spotify text-[#050508] px-8 py-4 rounded-full font-display font-extrabold text-sm sm:text-base uppercase tracking-wide flex items-center gap-2.5 cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span>EMPEZAR WRAPPED</span>
+          </button>
+
+          <span class="mt-5 font-mono text-[10px] text-white/75 tracking-wide">
+            © 2026 David • Slurms Mackenzie Edition
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 2: INTRO NARRATIVE ("ESTE AÑO PASARON MUCHAS COSAS")         -->
+      <!-- ================================================================= -->
+      <section id="slide-2" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-7 sm:p-8 w-full flex flex-col items-center space-y-5 kinetic-enter">
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+            PRÓLOGO • 2026
+          </span>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-[1.06] glass-text-shadow">
+            Este año pasaron muchas cosas...
+          </h2>
+
+          <div class="w-16 h-1.5 rounded-full bg-gradient-to-r from-[#CCFF00] via-[#1DB954] to-[#38BDF8]"></div>
+
+          <div class="liquid-card-deep rounded-2xl p-5 w-full">
+            <p class="text-sm sm:text-base font-bold text-white/95 leading-relaxed">
+              “365 días de excusas por Clienta AI, tesis eternas, amen o no amen y vive en Miami debajo del mar.”
+            </p>
+          </div>
+
+          <span class="font-mono text-[11px] text-[#CCFF00] font-bold">
+            🍍🌊🐚 ¡Que empiece el recap!
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 3: DAVID Y CHARLIE, EL AÑO DEL SALCHICHA (STATS)            -->
+      <!-- ================================================================= -->
+      <section id="slide-3" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-4 content-enter">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#CCFF00] mb-2">
+              TU WRAPPED PERSONAL • DAVID & CHARLIE
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-[1.05] glass-text-shadow">
+              David y Charlie, el año del salchicha 🌭
+            </h2>
+          </div>
+
+          <div class="space-y-3">
+            <div class="liquid-card rounded-3xl p-5 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl liquid-card-deep flex items-center justify-center shrink-0 text-2xl">
+                💬
+              </div>
+              <div>
+                <span class="font-display font-extrabold text-3xl sm:text-4xl text-[#CCFF00] block leading-none">
+                  300 min
+                </span>
+                <p class="text-xs sm:text-sm font-semibold text-white/95 mt-1.5 leading-snug">
+                  Preguntando: <strong>“¿Quién va a comprar Clienta AI?”</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="liquid-card rounded-3xl p-5 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl liquid-card-deep flex items-center justify-center shrink-0 text-2xl">
+                🎧
+              </div>
+              <div>
+                <span class="font-display font-extrabold text-3xl sm:text-4xl text-[#38BDF8] block leading-none">
+                  1,000 hrs
+                </span>
+                <p class="text-xs sm:text-sm font-semibold text-white/95 mt-1.5 leading-snug">
+                  Escuchando las canciones favoritas de <strong>Charlie</strong> 🐕
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 4: CHARLIE'S #1 SONG — "VOLVIENDO A CAMINAR" (BIG REVEAL)   -->
+      <!-- ================================================================= -->
+      <section id="slide-4" class="story-slide flex-col justify-center my-auto">
+        <div class="liquid-card-deep rounded-[34px] p-5 sm:p-6 w-full flex flex-col items-center text-center space-y-3.5 kinetic-enter">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1DB954] text-[#050508] font-mono text-[10px] font-extrabold uppercase tracking-wider">
+            <i class="fa-solid fa-crown"></i> CANCIÓN #1 DEL AÑO
+          </span>
+
+          <!-- Custom Vibrant Album Cover: Charlie Walking Triumphantly -->
+          <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-3xl album-sheen bg-gradient-to-br from-[#F59E0B] via-[#EA580C] to-[#7C3AED] p-3.5 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-[8px] font-extrabold bg-black/50 px-2 py-0.5 rounded-full text-[#CCFF00]">2026 #1 HIT</span>
+              <span class="text-sm">🌭🐾</span>
+            </div>
+
+            <!-- Dachshund Walking Proudly SVG -->
+            <svg viewBox="0 0 140 85" class="w-36 h-24 mx-auto" aria-label="Charlie Volviendo a Caminar">
+              <!-- Ground / Golden Path -->
+              <line x1="12" y1="74" x2="128" y2="74" stroke="#CCFF00" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+              <!-- Happy Tail Wagging -->
+              <path d="M26 42 Q12 24 18 16" stroke="#78350F" stroke-width="6" fill="none" stroke-linecap="round" />
+              <!-- Long Dachshund Body -->
+              <rect x="26" y="36" width="66" height="22" rx="11" fill="#92400E" />
+              <!-- Striding Paws -->
+              <rect x="33" y="54" width="7" height="17" rx="3.5" transform="rotate(-18 33 54)" fill="#451A03" />
+              <rect x="44" y="54" width="7" height="17" rx="3.5" transform="rotate(16 44 54)" fill="#78350F" />
+              <rect x="74" y="54" width="7" height="17" rx="3.5" transform="rotate(-16 74 54)" fill="#451A03" />
+              <rect x="85" y="54" width="7" height="17" rx="3.5" transform="rotate(18 85 54)" fill="#78350F" />
+              <!-- Head -->
+              <circle cx="96" cy="30" r="15" fill="#B45309" />
+              <ellipse cx="110" cy="33" rx="9" ry="6" fill="#D97706" />
+              <circle cx="118" cy="31" r="2.8" fill="#09090B" />
+              <ellipse cx="88" cy="35" rx="5.5" ry="12" fill="#451A03" />
+              <!-- Cool Sunglasses -->
+              <rect x="97" y="23" width="12" height="5.5" rx="1.5" fill="#09090B" />
+              <!-- Smile -->
+              <path d="M104 38 Q110 42 115 37" stroke="#09090B" stroke-width="2" fill="none" stroke-linecap="round" />
+            </svg>
+
+            <div>
+              <span class="font-display font-extrabold text-[10px] tracking-wider text-white uppercase block leading-none">
+                VOLVIENDO A CAMINAR
+              </span>
+              <span class="font-mono text-[8px] text-[#CCFF00] uppercase tracking-widest">
+                DJ CHARLIE & DAVID
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight glass-text-shadow">
+              Volviendo a Caminar
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-[#CCFF00] mt-0.5">
+              DJ Charlie & David • Top Track 2026
+            </p>
+          </div>
+
+          <!-- Spotify Audio Wave & Progress Bar -->
+          <div class="w-full pt-2 border-t border-white/15">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <div class="flex items-end gap-[3px] h-4">
+                <span class="w-[3px] bg-[#1DB954] rounded-full animate-eq-1"></span>
+                <span class="w-[3px] bg-[#CCFF00] rounded-full animate-eq-2"></span>
+                <span class="w-[3px] bg-[#1DB954] rounded-full animate-eq-3"></span>
+                <span class="w-[3px] bg-[#CCFF00] rounded-full animate-eq-4"></span>
+              </div>
+              <span class="font-mono text-[10px] text-white/80 font-bold">EN REPRODUCCIÓN</span>
+              <i class="fa-solid fa-heart text-[#1DB954] text-sm"></i>
+            </div>
+            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#1DB954] to-[#CCFF00] rounded-full" style="width: 78%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 5: CAPI TITLE REVEAL — "NEW SINGLE, DESCUBIERTO"            -->
+      <!-- ================================================================= -->
+      <section id="slide-5" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-8 w-full flex flex-col items-center kinetic-enter">
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#38BDF8] mb-5">
+            CAPI • 2026 ✨
+          </span>
+
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.03] glass-text-shadow mb-4">
+            New Single,
+            <span class="block text-[#CCFF00] mt-1">Descubierto</span>
+          </h2>
+
+          <p class="font-mono text-xs text-white/80">
+            Un estreno que tardó años en cocinarse...
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 6: CAPI SINGLE REVEAL — "EL ECONOMISTA"                     -->
+      <!-- ================================================================= -->
+      <section id="slide-6" class="story-slide flex-col justify-center my-auto">
+        <div class="liquid-card rounded-[34px] p-5 sm:p-6 w-full flex flex-col items-center text-center space-y-3.5 kinetic-enter">
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+            SINGLE REVELADO • 2026 🎓
+          </span>
+
+          <!-- Custom Album Cover: El Economista -->
+          <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-3xl album-sheen bg-gradient-to-br from-[#0284C7] via-[#4F46E5] to-[#0F172A] p-3.5 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-[8px] font-extrabold bg-white/20 backdrop-blur-md px-2 py-0.5 rounded-full text-[#CCFF00]">LICENCIADO</span>
+              <span class="text-sm">📈🎓</span>
+            </div>
+
+            <!-- Graduation Cap + Rising Economics Chart SVG -->
+            <svg viewBox="0 0 120 90" class="w-32 h-24 mx-auto" aria-label="El Economista Cover">
+              <!-- Rising Stonks Line -->
+              <polyline points="14,72 38,58 58,64 84,38 106,22" fill="none" stroke="#CCFF00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              <polygon points="106,22 96,22 106,32" fill="#CCFF00" />
+              <!-- Graduation Cap -->
+              <polygon points="56,12 96,26 56,40 16,26" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+              <path d="M34 34 L34 48 Q56 58 78 48 L78 34" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5" />
+              <path d="M56 26 L86 36 L86 52" stroke="#FACC15" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <circle cx="86" cy="54" r="3" fill="#FACC15" />
+            </svg>
+
+            <div>
+              <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase block leading-none">
+                EL ECONOMISTA
+              </span>
+              <span class="font-mono text-[8px] text-[#CCFF00] uppercase tracking-widest">
+                EL CAPI • SINGLE 2026
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight glass-text-shadow">
+              El Economista
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-[#38BDF8] mt-0.5">
+              El Capi (Por Fin Licenciado)
+            </p>
+          </div>
+
+          <div class="w-full pt-2 border-t border-white/15">
+            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+              <div class="h-full bg-[#1DB954] rounded-full" style="width: 100%"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[9px] text-white/75 mt-1.5">
+              <span>TÍTULO EN MANO</span>
+              <span class="text-[#CCFF00] font-bold">100% APROBADO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 7: CAPI ALBUM TITLE REVEAL — "ÁLBUM DE LA DÉCADA"           -->
+      <!-- ================================================================= -->
+      <section id="slide-7" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-8 w-full flex flex-col items-center kinetic-enter">
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#FACC15] mb-5">
+            EDICIÓN HISTÓRICA • CAPI
+          </span>
+
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.03] glass-text-shadow mb-4">
+            Álbum de la
+            <span class="block text-[#CCFF00] mt-1">Década</span>
+          </h2>
+
+          <p class="font-mono text-xs text-white/80">
+            Una obra maestra de suspenso y trasnocho...
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 8: CAPI ALBUM REVEAL — "DEMON TESIS" (GORILLAZ 2x2 COVER)   -->
+      <!-- ================================================================= -->
+      <section id="slide-8" class="story-slide flex-col justify-center my-auto">
+        <div class="liquid-card-deep rounded-[34px] p-5 sm:p-6 w-full flex flex-col items-center text-center space-y-3.5 kinetic-enter">
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
+            ÁLBUM DE LA DÉCADA 💿
+          </span>
+
+          <!-- GORILLAZ DEMON DAYS INSPIRED 2x2 SQUARE COVER ART -->
+          <div class="w-52 h-52 sm:w-56 sm:h-56 rounded-2xl album-sheen bg-[#090D16] p-2.5 flex flex-col justify-between border border-white/25">
+            <!-- Top Album Title Banner -->
+            <div class="text-center pb-1">
+              <span class="font-display font-extrabold text-sm tracking-[0.18em] text-white uppercase block leading-none">
+                DEMON TESIS
+              </span>
+            </div>
+
+            <!-- 2x2 Grid: Top 2 = Tesis Academic Papers, Bottom 2 = Side Profile Silhouettes -->
+            <div class="grid grid-cols-2 grid-rows-2 gap-1.5 flex-grow">
+              <!-- TOP-LEFT PANEL: TESIS PAPER #1 (Teal Moody Backdrop) -->
+              <div class="rounded-md bg-gradient-to-br from-[#0F766E] to-[#115E59] p-1.5 flex items-center justify-center relative overflow-hidden">
+                <svg viewBox="0 0 60 60" class="w-full h-full" aria-label="Documento Tesis 1">
+                  <rect x="13" y="6" width="34" height="46" rx="2" fill="#F8FAFC" transform="rotate(-4 30 30)" />
+                  <text x="19" y="18" font-family="monospace" font-size="6.5" font-weight="bold" fill="#0F172A">TESIS</text>
+                  <line x1="18" y1="23" x2="41" y2="23" stroke="#64748B" stroke-width="2" />
+                  <line x1="18" y1="28" x2="39" y2="28" stroke="#64748B" stroke-width="2" />
+                  <line x1="18" y1="33" x2="42" y2="33" stroke="#EF4444" stroke-width="2" />
+                  <line x1="18" y1="38" x2="35" y2="38" stroke="#64748B" stroke-width="2" />
+                  <circle cx="38" cy="43" r="5" fill="none" stroke="#EF4444" stroke-width="1.8" />
+                </svg>
+              </div>
+
+              <!-- TOP-RIGHT PANEL: TESIS PAPER #2 (Crimson / Indigo Moody Backdrop) -->
+              <div class="rounded-md bg-gradient-to-br from-[#9F1239] to-[#4C1D95] p-1.5 flex items-center justify-center relative overflow-hidden">
+                <svg viewBox="0 0 60 60" class="w-full h-full" aria-label="Documento Tesis 2">
+                  <rect x="13" y="6" width="34" height="46" rx="2" fill="#FEF3C7" transform="rotate(4 30 30)" />
+                  <text x="18" y="18" font-family="monospace" font-size="6" font-weight="bold" fill="#7F1D1D">CAP. IV</text>
+                  <line x1="18" y1="23" x2="42" y2="23" stroke="#EF4444" stroke-width="2" />
+                  <line x1="18" y1="28" x2="40" y2="28" stroke="#78350F" stroke-width="2" />
+                  <path d="M20 35 L38 43 M38 35 L20 43" stroke="#DC2626" stroke-width="2.2" />
+                  <text x="18" y="49" font-family="monospace" font-size="5" font-weight="bold" fill="#DC2626">CORREGIR!</text>
+                </svg>
+              </div>
+
+              <!-- BOTTOM-LEFT PANEL: SIDE PROFILE SILHOUETTE WITH GRADUATION CAP -->
+              <div class="rounded-md bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] p-1 flex items-end justify-center relative overflow-hidden">
+                <svg viewBox="0 0 60 60" class="w-full h-full" aria-label="Silueta Capi Birrete">
+                  <!-- Side Profile Silhouette -->
+                  <path d="M16 58 L16 44 Q16 24 30 22 Q42 22 43 32 L46 36 L42 39 L43 44 L36 46 L36 58 Z" fill="#05070C" />
+                  <!-- Glowing Eye -->
+                  <circle cx="38" cy="31" r="1.6" fill="#38BDF8" />
+                  <!-- Graduation Cap Silhouette -->
+                  <polygon points="10,22 30,14 50,22 30,28" fill="#05070C" stroke="#38BDF8" stroke-width="1.2" />
+                  <line x1="44" y1="23" x2="44" y2="33" stroke="#FACC15" stroke-width="1.5" />
+                </svg>
+              </div>
+
+              <!-- BOTTOM-RIGHT PANEL: SIDE PROFILE SILHOUETTE TIRED STUDENT -->
+              <div class="rounded-md bg-gradient-to-br from-[#3730A3] to-[#111827] p-1 flex items-end justify-center relative overflow-hidden">
+                <svg viewBox="0 0 60 60" class="w-full h-full" aria-label="Silueta Capi Trasnochado">
+                  <!-- Side Profile Silhouette -->
+                  <path d="M15 58 L15 42 Q15 20 31 19 Q43 20 44 31 L47 35 L43 38 L44 44 L36 46 L36 58 Z" fill="#05070C" />
+                  <!-- Messy Hair Spikes -->
+                  <path d="M16 26 L12 20 L20 21 L22 15 L28 19" fill="#05070C" />
+                  <!-- Glowing Eye -->
+                  <circle cx="39" cy="30" r="1.6" fill="#CCFF00" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight glass-text-shadow">
+              Demon Tesis
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-[#CCFF00] mt-0.5">
+              El Capi • Edición Especial de Supervivencia
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 9: CAPI LISTENING TIME — 4 AÑOS Y 13 MINUTOS                -->
+      <!-- ================================================================= -->
+      <section id="slide-9" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-3.5 content-enter">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#CCFF00] mb-1">
+              TIEMPO DE REPRODUCCIÓN RÉCORD
+            </span>
+            <h2 class="font-display font-extrabold text-3xl text-white leading-tight glass-text-shadow">
+              Escuchaste “Demon Tesis” durante:
+            </h2>
+          </div>
+
+          <div class="liquid-card rounded-3xl p-5 text-center space-y-3.5">
+            <div class="py-3.5 px-4 rounded-2xl liquid-card-deep">
+              <span class="font-display font-extrabold text-3xl sm:text-4xl text-[#CCFF00] block leading-tight glass-text-shadow">
+                4 años y 13 minutos
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-left">
+              <div class="rounded-2xl bg-white/10 border border-white/20 p-3">
+                <span class="font-display font-extrabold text-xl text-[#FB7185] block">4 años</span>
+                <span class="text-[11px] text-white/90 font-medium leading-tight block mt-0.5">
+                  Procrastinando y diciendo “el lunes empiezo”
+                </span>
+              </div>
+
+              <div class="rounded-2xl bg-white/10 border border-white/20 p-3">
+                <span class="font-display font-extrabold text-xl text-[#1DB954] block">13 minutos</span>
+                <span class="text-[11px] text-white/90 font-medium leading-tight block mt-0.5">
+                  Subiendo el PDF final antes de que cierre el sistema
+                </span>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#CCFF00]/20 border border-[#CCFF00]/45 font-mono text-[11px] font-extrabold text-[#CCFF00]">
+                Top 0.001% de Resistencia Académica de Ecuador 🇪🇨
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 10: ¡FELICIDADES CAPI! (CELEBRACIÓN DE GRADUACIÓN)          -->
+      <!-- ================================================================= -->
+      <section id="slide-10" class="story-slide flex-col justify-center items-center text-center my-auto">
+        <div class="liquid-card rounded-[32px] p-6 w-full space-y-4 relative overflow-hidden kinetic-enter">
+          <div class="w-20 h-20 rounded-full liquid-pill mx-auto flex items-center justify-center text-4xl animate-float-gentle">
+            🎓
+          </div>
+
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#1DB954]/30 border border-[#1DB954]/60 font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#CCFF00]">
+            LOGRO DESBLOQUEADO 2026
+          </span>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-none glass-text-shadow">
+            ¡Felicidades Capi! 🥂
+          </h2>
+
+          <p class="text-xs sm:text-sm font-medium text-white/90 leading-relaxed max-w-xs mx-auto">
+            Después de 4 años de batalla épica contra la tesis, hoy brindamos por el nuevo graduado del grupo. ¡Salud, pana!
+          </p>
+
+          <button onclick="launchConfetti()" class="liquid-btn-spotify text-[#050508] w-full py-3.5 px-5 rounded-full font-display font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+            <span>Tirar más confeti 🎉</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 11: DANI ON REPEAT TITLE — "LA CANCIÓN ON REPEAT DE DANI"   -->
+      <!-- ================================================================= -->
+      <section id="slide-11" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-8 w-full flex flex-col items-center kinetic-enter">
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#FF7EB3] mb-5">
+            ON REPEAT • 2026 🔁
+          </span>
+
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.03] glass-text-shadow">
+            La canción
+            <span class="block text-[#CCFF00] my-1">On Repeat</span>
+            de Dani
+          </h2>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 12: DANI MIND TEASER                                        -->
+      <!-- ================================================================= -->
+      <section id="slide-12" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card-deep rounded-[34px] p-8 w-full flex flex-col items-center space-y-5 kinetic-enter">
+          <div class="w-16 h-16 rounded-full liquid-pill flex items-center justify-center text-3xl animate-float-gentle">
+            🧠🎶
+          </div>
+
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug glass-text-shadow">
+            “Este año hubieron muchas canciones, pero siempre hubo una en tu mente...”
+          </h2>
+
+          <span class="font-mono text-xs text-[#FF7EB3] font-bold">
+            Sonando en bucle todo el 2026...
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 13: DANI SONG REVEAL — "GALILEA GALILEI"                    -->
+      <!-- ================================================================= -->
+      <section id="slide-13" class="story-slide flex-col justify-center my-auto">
+        <div class="liquid-card-deep rounded-[34px] p-5 sm:p-6 w-full flex flex-col items-center text-center space-y-3.5 kinetic-enter">
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#FF7EB3]">
+            ON REPEAT • #1 EN TU MENTE
+          </span>
+
+          <!-- Clean Cosmic / Retro-Pop Album Cover (NO broken heart, NO 2am) -->
+          <div class="w-48 h-48 sm:w-52 sm:h-52 rounded-3xl album-sheen bg-gradient-to-br from-[#06B6D4] via-[#6366F1] to-[#EC4899] p-3.5 flex flex-col justify-between">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-[8px] font-extrabold bg-black/45 px-2 py-0.5 rounded-full text-[#CCFF00]">ON REPEAT</span>
+              <span class="text-sm">🔭🪐</span>
+            </div>
+
+            <!-- Telescope + Saturn Planet + Cool Retro Fridge Illustration -->
+            <svg viewBox="0 0 120 85" class="w-32 h-24 mx-auto" aria-label="Galilea Galilei Cover">
+              <!-- Orbiting Planet -->
+              <circle cx="88" cy="24" r="11" fill="#FDE047" />
+              <ellipse cx="88" cy="24" rx="20" ry="5" transform="rotate(-22 88 24)" fill="none" stroke="#FFFFFF" stroke-width="2" />
+              <!-- Stars -->
+              <circle cx="24" cy="18" r="2" fill="#FFFFFF" />
+              <circle cx="48" cy="14" r="1.5" fill="#CCFF00" />
+              <circle cx="65" cy="28" r="2" fill="#FFFFFF" />
+              <!-- Retro Refrigerator Silhouette -->
+              <rect x="20" y="34" width="26" height="42" rx="4" fill="#F8FAFC" />
+              <line x1="20" y1="49" x2="46" y2="49" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="41" y1="39" x2="41" y2="45" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+              <line x1="41" y1="54" x2="41" y2="64" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+              <!-- Telescope Pointing to Sky -->
+              <line x1="56" y1="54" x2="86" y2="34" stroke="#0F172A" stroke-width="7" stroke-linecap="round" />
+              <line x1="68" y1="48" x2="60" y2="75" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="68" y1="48" x2="78" y2="75" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+
+            <div>
+              <span class="font-display font-extrabold text-xs tracking-wider text-white uppercase block leading-none">
+                GALILEA GALILEI
+              </span>
+              <span class="font-mono text-[8px] text-[#FDE047] uppercase tracking-widest">
+                DANI Y LOS REFRIGERADORES
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight glass-text-shadow">
+              Galilea Galilei
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-[#38BDF8] mt-0.5">
+              Dani y los Refrigeradores • 412 reproducciones
+            </p>
+          </div>
+
+          <div class="w-full pt-2 border-t border-white/15">
+            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#38BDF8] to-[#CCFF00] rounded-full" style="width: 88%"></div>
+            </div>
+            <div class="flex justify-between font-mono text-[9px] text-white/75 mt-1.5">
+              <span>TOP TRACK #1</span>
+              <span class="text-[#CCFF00] font-bold">EN TU MENTE TODO EL AÑO</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 14: PROBABILIDADES DE QUE EL CAPI ALMUERCE DONDE EL DANI    -->
+      <!-- ================================================================= -->
+      <section id="slide-14" class="story-slide flex-col justify-center items-center text-center my-auto">
+        <div class="liquid-card rounded-[32px] p-6 sm:p-7 w-full space-y-4 kinetic-enter">
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#FF7EB3]">
+            PRONÓSTICO OFICIAL 2027 🍽️🏍️
+          </span>
+
+          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug glass-text-shadow">
+            Probabilidades de que el Capi almuerce donde el Dani el próximo año:
+          </h2>
+
+          <div class="py-4 px-7 rounded-3xl liquid-card-deep inline-block mx-auto animate-pulse-glow">
+            <span class="font-display font-extrabold text-6xl sm:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-[#CCFF00] via-[#FF7EB3] to-[#38BDF8] leading-none">
+              87%
+            </span>
+          </div>
+
+          <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden p-0.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-[#FF7EB3] to-[#CCFF00]" style="width: 87%"></div>
+          </div>
+
+          <p class="font-mono text-[11px] sm:text-xs text-white/90 leading-relaxed font-semibold">
+            El 13% restante depende únicamente si no están sus mejores amigos los motociclistas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 15: MOST IGNORED SONG TITLE                                 -->
+      <!-- ================================================================= -->
+      <section id="slide-15" class="story-slide flex-col items-center justify-center text-center my-auto">
+        <div class="liquid-card rounded-[34px] p-8 w-full flex flex-col items-center kinetic-enter">
+          <span class="px-3.5 py-1 rounded-full liquid-pill font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#CCFF00] mb-5">
+            SKIP RÉCORD • 2026 ⏭️
+          </span>
+
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1.04] glass-text-shadow">
+            La canción más
+            <span class="block text-[#FB7185] mt-1">ignorada del año</span>
+          </h2>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 16: DANI Y CLIENTA AI — SONG & STATS                        -->
+      <!-- ================================================================= -->
+      <section id="slide-16" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-3.5 content-enter">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#CCFF00] mb-1">
+              RESULTADO DEL SKIP ⏭️
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-none glass-text-shadow">
+              Dani y Clienta AI 💳
+            </h2>
+          </div>
+
+          <div class="liquid-card-deep rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-24 h-24 rounded-2xl album-sheen shrink-0 bg-gradient-to-br from-[#10B981] via-[#0F766E] to-[#1E293B] p-2.5 flex flex-col justify-between">
+                <span class="font-mono text-[7px] font-extrabold bg-black/50 px-1.5 py-0.5 rounded text-[#CCFF00] w-fit">SKIP #1</span>
+                <div class="text-center">
+                  <i class="fa-solid fa-ghost text-2xl text-white/95"></i>
+                </div>
+                <span class="font-display font-extrabold text-[8px] text-white uppercase text-center leading-tight">
+                  MAÑANA ME SUSCRIBO
+                </span>
+              </div>
+
+              <div class="min-w-0 flex-grow">
+                <span class="font-mono text-[9px] text-[#38BDF8] font-extrabold uppercase block">
+                  SENCILLO PROMOCIONAL
+                </span>
+                <h3 class="font-display font-extrabold text-base text-white leading-snug">
+                  Te juro que mañana me suscribo
+                </h3>
+                <p class="text-xs font-semibold text-white/75 mt-0.5">
+                  Dani • Feat. Clienta AI
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/15">
+              <div class="liquid-card rounded-2xl p-3.5 text-center">
+                <span class="font-display font-extrabold text-2xl sm:text-3xl text-[#FB7185] block leading-none">
+                  $0
+                </span>
+                <span class="text-[11px] font-semibold text-white/90 block mt-1.5">
+                  Dólares invertidos en Clienta AI
+                </span>
+              </div>
+
+              <div class="liquid-card rounded-2xl p-3.5 text-center">
+                <span class="font-display font-extrabold text-2xl sm:text-3xl text-[#CCFF00] block leading-none">
+                  45 min
+                </span>
+                <span class="text-[11px] font-semibold text-white/90 block mt-1.5">
+                  De excusas escuchadas en audio
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 17: TURBINA WRAPPED — ¿DE QUIÉN FUE FAN #1? (CARD STACK)    -->
+      <!-- ================================================================= -->
+      <section id="slide-17" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-3 content-enter">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#CCFF00] mb-1">
+              TOP ARTIST REVEAL • TURBINA
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-[34px] text-white leading-none glass-text-shadow">
+              ¿De quién fue Fan #1 Turbina? 🏆
+            </h2>
+          </div>
+
+          <!-- Interactive Tap-to-Cycle Card Stack -->
+          <div onclick="advanceTurbinaStack()" id="turbina-stack-card" class="liquid-card rounded-3xl p-5 min-h-[270px] flex flex-col justify-between items-center text-center cursor-pointer transition-all duration-300 relative overflow-hidden">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <button onclick="advanceTurbinaStack()" id="turbina-stack-btn" class="w-full liquid-pill py-3 px-4 rounded-full font-display font-extrabold text-xs sm:text-sm uppercase tracking-wide text-white flex items-center justify-center gap-2 cursor-pointer">
+            <span>Toca para ver el siguiente candidato 👉</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 18: TURBINA'S #1 PODCAST                                    -->
+      <!-- ================================================================= -->
+      <section id="slide-18" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-3 content-enter">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15] mb-1">
+              TU PODCAST #1 • TOP 0.01% LISTENER
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-[34px] text-white leading-none glass-text-shadow">
+              El Podcast de Turbina 🎙️🎮
+            </h2>
+          </div>
+
+          <div class="liquid-card-deep rounded-3xl p-4 space-y-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-24 h-24 rounded-2xl album-sheen shrink-0 bg-gradient-to-br from-[#2563EB] via-[#7C3AED] to-[#0F172A] p-2.5 flex flex-col justify-between">
+                <span class="font-mono text-[7px] font-extrabold bg-[#1DB954] text-black px-1.5 py-0.5 rounded w-fit">PODCAST</span>
+                <div class="flex items-center justify-center gap-1.5 text-white">
+                  <i class="fa-solid fa-gamepad text-xl"></i>
+                  <span class="text-lg">😿</span>
+                </div>
+                <span class="font-display font-extrabold text-[7.5px] text-[#CCFF00] uppercase text-center leading-tight">
+                  OPERACIÓN PS5
+                </span>
+              </div>
+
+              <div class="min-w-0 flex-grow">
+                <span class="px-2 py-0.5 rounded-full bg-[#CCFF00]/20 text-[#CCFF00] font-mono text-[9px] font-extrabold uppercase">
+                  OYENTE TOP 0.01%
+                </span>
+                <h3 class="font-display font-extrabold text-sm sm:text-base text-white leading-snug mt-1">
+                  Cómo pedirle un PlayStation 5 a Belén
+                </h3>
+                <p class="text-[11px] font-semibold text-white/75 mt-0.5">
+                  Conducido por Turbina • 84 episodios
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-white/15">
+              <div class="rounded-xl bg-white/10 p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[9px] text-[#38BDF8] font-bold block">EPISODIO 1</span>
+                  <p class="text-xs font-bold text-white truncate">“Amor, es una inversión para la casa”</p>
+                </div>
+                <i class="fa-solid fa-circle-play text-lg text-[#1DB954] shrink-0"></i>
+              </div>
+
+              <div class="rounded-xl bg-white/10 p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="font-mono text-[9px] text-[#FF7EB3] font-bold block">EPISODIO 42 (FINAL DE TEMPORADA)</span>
+                  <p class="text-xs font-bold text-white truncate">“Miau miau miau miau 😿”</p>
+                </div>
+                <i class="fa-solid fa-circle-play text-lg text-[#1DB954] shrink-0"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 19: TU AÑO EN NÚMEROS (INTERACTIVE REVEAL GRID)             -->
+      <!-- ================================================================= -->
+      <section id="slide-19" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-2.5 content-enter">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#CCFF00] mb-1">
+                ESTADÍSTICAS OFICIALES
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-none glass-text-shadow">
+                Tu Año en Números 📊
+              </h2>
+            </div>
+
+            <button onclick="revealAllNumbers()" class="liquid-pill px-3 py-1.5 rounded-full font-mono text-[10px] font-extrabold text-[#CCFF00] uppercase cursor-pointer shrink-0">
+              ✨ Revelar Todo
+            </button>
+          </div>
+
+          <!-- 4 Interactive Tap-to-Reveal Liquid Cards -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Card 1: Dani -->
+            <div onclick="revealNumberCard(1)" id="num-card-1" class="liquid-card rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+              <span class="font-mono text-[9px] text-[#FF7EB3] font-extrabold uppercase">DANI • CLIENTA AI</span>
+              <div id="num-val-1" class="my-1">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 font-mono text-[10px] text-white/80">👆 Toca para ver</span>
+              </div>
+              <p class="text-[10.5px] font-semibold text-white/90 leading-tight">
+                Excusas para no usar Clienta AI
+              </p>
+            </div>
+
+            <!-- Card 2: Turbina -->
+            <div onclick="revealNumberCard(2)" id="num-card-2" class="liquid-card rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+              <span class="font-mono text-[9px] text-[#38BDF8] font-extrabold uppercase">TURBINA • PS5</span>
+              <div id="num-val-2" class="my-1">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 font-mono text-[10px] text-white/80">👆 Toca para ver</span>
+              </div>
+              <p class="text-[10.5px] font-semibold text-white/90 leading-tight">
+                Probabilidad de que tenga su PlayStation 5
+              </p>
+            </div>
+
+            <!-- Card 3: Capi Velocidad -->
+            <div onclick="revealNumberCard(3)" id="num-card-3" class="liquid-card rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+              <span class="font-mono text-[9px] text-[#CCFF00] font-extrabold uppercase">CAPI • VELOCIDAD</span>
+              <div id="num-val-3" class="my-1">
+                <span class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block">5 años sin hacer la tesis</span>
+              </div>
+              <p id="num-foot-3" class="text-[10px] font-mono text-[#CCFF00]/90 leading-tight">
+                👆 Toca para ver qué pasó después
+              </p>
+            </div>
+
+            <!-- Card 4: Intrix -->
+            <div onclick="revealNumberCard(4)" id="num-card-4" class="liquid-card rounded-2xl p-3.5 flex flex-col justify-between min-h-[124px] cursor-pointer">
+              <span class="font-mono text-[9px] text-[#FACC15] font-extrabold uppercase">INTRIX • DEPORTES</span>
+              <div id="num-val-4" class="my-1">
+                <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 font-mono text-[10px] text-white/80">👆 Toca para ver</span>
+              </div>
+              <p class="text-[10.5px] font-semibold text-white/90 leading-tight">
+                Probabilidad de jugar un deporte sin lesionarse
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 20: TU LUGAR DE ESCUCHA ("LA CASA DE CHOCOLATE DE TURBINA") -->
+      <!-- ================================================================= -->
+      <section id="slide-20" class="story-slide flex-col justify-center items-center text-center my-auto">
+        <div class="liquid-card rounded-[32px] p-5 sm:p-6 w-full space-y-3.5 relative overflow-hidden kinetic-enter">
+          <span class="inline-block px-3.5 py-1 rounded-full liquid-pill font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+            TU LUGAR DE ESCUCHA • SEDE OFICIAL 📍
+          </span>
+
+          <!-- Chocolate House SVG -->
+          <div class="w-24 h-24 rounded-full liquid-card-deep mx-auto flex items-center justify-center relative animate-float-gentle">
+            <svg viewBox="0 0 100 100" class="w-16 h-16" aria-label="La Casa de Chocolate de Turbina">
+              <polygon points="15,48 50,18 85,48" fill="#451A03" stroke="#FBBF24" stroke-width="2" />
+              <path d="M22 44 Q32 52 40 44 Q50 52 60 44 Q70 52 78 44" stroke="#FEF3C7" stroke-width="4" fill="none" stroke-linecap="round" />
+              <rect x="24" y="48" width="52" height="34" rx="4" fill="#78350F" />
+              <rect x="43" y="58" width="14" height="24" rx="7" fill="#EC4899" />
+              <circle cx="53" cy="70" r="1.8" fill="#FDE047" />
+              <rect x="29" y="55" width="9" height="9" rx="2" fill="#38BDF8" />
+              <rect x="62" y="55" width="9" height="9" rx="2" fill="#38BDF8" />
+            </svg>
+          </div>
+
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-white/75">
+              EL EPICENTRO OFICIAL DE ESTA ENERGÍA ES:
+            </p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#CCFF00] mt-1 leading-tight glass-text-shadow">
+              La Casa de Chocolate de Turbina 🍫🏠
+            </h2>
+          </div>
+
+          <div class="rounded-2xl liquid-card-deep p-3.5">
+            <p class="text-xs sm:text-sm font-medium text-white/95 leading-relaxed">
+              “Donde nacen todas las excusas de Dani, se celebran los títulos del Capi, se lesiona Intrix y Turbina sigue esperando su PS5.”
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SLIDE 21: RESUMEN FINAL WRAPPED 2026 (ICONIC SUMMARY POSTER)      -->
+      <!-- ================================================================= -->
+      <section id="slide-21" class="story-slide flex-col justify-center my-auto">
+        <div class="space-y-2.5 content-enter">
+          <div id="final-poster-card" class="liquid-card-deep rounded-3xl p-4 sm:p-5 space-y-2.5 relative overflow-hidden transition-all duration-300">
+            <!-- Header with Dachshund Emblem -->
+            <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full liquid-pill p-1 flex items-center justify-center bg-gradient-to-br from-[#F59E0B]/40 to-[#1DB954]/40">
+                  <span class="text-lg">🌭</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-[#CCFF00] font-extrabold uppercase tracking-widest block">
+                    2026 WRAPPED • SLURMS MACKENZIE
+                  </span>
+                  <h2 class="font-display font-extrabold text-lg sm:text-xl text-white leading-none mt-0.5">
+                    Resumen del Año
+                  </h2>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#1DB954]/25 border border-[#1DB954]/50 font-mono text-[9px] font-extrabold text-[#CCFF00]">
+                TOP PANAS
+              </span>
+            </div>
+
+            <!-- Complete Wrapped Highlights List -->
+            <div class="space-y-1.5 text-[11px] sm:text-xs">
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#CCFF00] shrink-0">🌭 David & Charlie</span>
+                <span class="text-white/95 text-right truncate">Volviendo a Caminar (#1) • 1,000h</span>
+              </div>
+
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#38BDF8] shrink-0">🎓 El Capi</span>
+                <span class="text-white/95 text-right truncate">El Economista • Demon Tesis (4a+13m)</span>
+              </div>
+
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#FF7EB3] shrink-0">🔭 Dani</span>
+                <span class="text-white/95 text-right truncate">Galilea Galilei • 87% Almuerzo Capi</span>
+              </div>
+
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#1DB954] shrink-0">🤖 Turbina</span>
+                <span class="text-white/95 text-right truncate">Fan #1 ChatGPT • 1% PS5</span>
+              </div>
+
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#FACC15] shrink-0">🩹 Intrix</span>
+                <span class="text-white/95 text-right truncate">5% jugar sin lesionarse</span>
+              </div>
+
+              <div class="rounded-xl bg-white/[0.08] border border-white/15 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="font-bold text-[#F59E0B] shrink-0">🍫 Sede Oficial</span>
+                <span class="text-white/95 text-right truncate">Casa de Chocolate de Turbina</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between font-mono text-[9px] text-white/65 pt-1">
+              <span>© 2026 DAVID • SLURMS MACKENZIE</span>
+              <span>2026.WRAPPED</span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="cycleAuraTint()" class="liquid-pill py-2.5 px-3 rounded-full font-display font-extrabold text-[11px] uppercase text-white flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-wand-magic-sparkles text-[#CCFF00]"></i>
+              <span>Cambiar Fondo</span>
+            </button>
+
+            <button onclick="resetWrapped()" class="liquid-btn-spotify py-2.5 px-3 rounded-full font-display font-extrabold text-[11px] uppercase text-[#050508] flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Repetir 2026</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- LIQUID GLASS BOTTOM FOOTER BAR                                      -->
+    <!-- =================================================================== -->
+    <footer class="relative z-30 px-4 py-2.5 bg-black/25 backdrop-blur-md border-t border-white/15 flex items-center justify-between">
+      <button id="mobile-prev" onclick="prevSlide()" class="liquid-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-bold text-white cursor-pointer disabled:opacity-30">
+        ← Atrás
+      </button>
+
+      <span id="slide-indicator" class="font-mono text-[11px] font-extrabold text-white/90 tracking-wider">
+        1 / 21
+      </span>
+
+      <button id="mobile-next" onclick="nextSlide()" class="liquid-btn-spotify px-4 py-1.5 rounded-full text-xs font-display font-extrabold uppercase text-[#050508] cursor-pointer">
+        Siguiente →
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- DESKTOP RIGHT NAVIGATION BUTTON -->
+  <button onclick="nextSlide()" aria-label="Siguiente" class="hidden md:flex fixed right-6 lg:right-12 z-30 w-12 h-12 rounded-full liquid-pill text-white items-center justify-center cursor-pointer">
+    <i class="fa-solid fa-chevron-right text-base"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- KINETIC CANVAS ENGINE, WEB AUDIO SYNTH & 21-SLIDE STORY LOGIC         -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 0. DYNAMIC SPOTIFY WRAPPED KINETIC CANVAS BACKDROP
+    // =========================================================================
+    const canvas = document.getElementById('kinetic-canvas');
+    const ctx2d = canvas.getContext('2d');
+    let canvasPhase = 0;
+    let kineticColors = ['#1DB954', '#7C3AED', '#06B6D4', '#CCFF00'];
+
+    function resizeKineticCanvas() {
+      const frame = document.getElementById('story-frame');
+      if (!frame) return;
+      canvas.width = frame.clientWidth;
+      canvas.height = frame.clientHeight;
+    }
+    window.addEventListener('resize', resizeKineticCanvas);
+    resizeKineticCanvas();
+
+    function renderKineticBackground() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+      canvasPhase += 0.016;
+
+      // Flowing Kinetic Waves (Authentic Spotify Wrapped Ribbons)
+      for (let i = 0; i < 4; i++) {
+        ctx2d.save();
+        ctx2d.beginPath();
+        const baseY = h * (0.2 + i * 0.22);
+        ctx2d.moveTo(-40, baseY);
+
+        for (let x = -40; x <= w + 40; x += 24) {
+          const wave1 = Math.sin(x * 0.008 + canvasPhase + i * 1.4) * 44;
+          const wave2 = Math.cos(x * 0.015 - canvasPhase * 0.8 + i) * 22;
+          ctx2d.lineTo(x, baseY + wave1 + wave2);
+        }
+
+        ctx2d.lineWidth = 48 - i * 6;
+        ctx2d.lineCap = 'round';
+        ctx2d.strokeStyle = kineticColors[i % kineticColors.length];
+        ctx2d.globalAlpha = 0.22;
+        ctx2d.stroke();
+        ctx2d.restore();
+      }
+
+      // Orbiting Kinetic Geometric Rings
+      for (let r = 0; r < 3; r++) {
+        const cx = w * 0.5 + Math.cos(canvasPhase * 0.65 + r * 2.1) * (w * 0.28);
+        const cy = h * 0.48 + Math.sin(canvasPhase * 0.5 + r * 1.7) * (h * 0.24);
+        const radius = 55 + r * 35 + Math.sin(canvasPhase + r) * 10;
+
+        ctx2d.save();
+        ctx2d.beginPath();
+        ctx2d.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx2d.lineWidth = 3;
+        ctx2d.strokeStyle = kineticColors[(r + 1) % kineticColors.length];
+        ctx2d.globalAlpha = 0.28;
+        ctx2d.stroke();
+        ctx2d.restore();
+      }
+
+      requestAnimationFrame(renderKineticBackground);
+    }
+    requestAnimationFrame(renderKineticBackground);
+
+    // =========================================================================
+    // 1. WEB AUDIO API GROOVY CHILL / DEMBOW BEAT GENERATOR
+    // =========================================================================
+    class WrappedChillBeat {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        this.bpm = 94;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      start() {
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.updateUI(true);
+
+        const sixteenthMs = (60 / this.bpm / 4) * 1000;
+        this.timer = setInterval(() => {
+          this.playStep(this.step);
+          this.step = (this.step + 1) % 32;
+        }, sixteenthMs);
+      }
+
+      stop() {
+        this.isPlaying = false;
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+        this.updateUI(false);
+      }
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+
+      updateUI(active) {
+        const status = document.getElementById('music-status');
+        const bars = document.getElementById('eq-bars');
+        if (active) {
+          status.textContent = 'ON';
+          status.className = 'text-[10px] font-extrabold text-[#CCFF00]';
+          bars.innerHTML = `
+            <span class="w-[2.5px] bg-[#1DB954] rounded-full animate-eq-1"></span>
+            <span class="w-[2.5px] bg-[#CCFF00] rounded-full animate-eq-2"></span>
+            <span class="w-[2.5px] bg-[#1DB954] rounded-full animate-eq-3"></span>
+            <span class="w-[2.5px] bg-[#CCFF00] rounded-full animate-eq-4"></span>
+          `;
+        } else {
+          status.textContent = 'OFF';
+          status.className = 'text-[10px] font-extrabold text-white/75';
+          bars.innerHTML = `
+            <span class="w-[2.5px] bg-white/50 rounded-full h-1.5"></span>
+            <span class="w-[2.5px] bg-white/50 rounded-full h-2.5"></span>
+            <span class="w-[2.5px] bg-white/50 rounded-full h-1.5"></span>
+          `;
+        }
+      }
+
+      playStep(s) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        const barStep = s % 16;
+
+        if (barStep === 0 || barStep === 4 || barStep === 8 || barStep === 12) this.triggerKick(now);
+        if (barStep === 3 || barStep === 6 || barStep === 11 || barStep === 14) this.triggerRim(now);
+
+        const bass = { 0: 130.81, 6: 130.81, 8: 103.83, 14: 103.83, 16: 155.56, 22: 155.56, 24: 116.54, 30: 116.54 };
+        if (bass[s]) this.triggerBass(now, bass[s]);
+
+        const chords = {
+          0: [261.63, 311.13, 392.00],
+          8: [207.65, 261.63, 311.13],
+          16: [311.13, 392.00, 466.16],
+          24: [233.08, 293.66, 349.23]
+        };
+        if (chords[s]) this.triggerChord(now, chords[s]);
+
+        const pluck = { 2: 523.25, 4: 466.16, 7: 392.00, 10: 466.16, 12: 523.25, 18: 622.25, 20: 587.33, 23: 466.16, 26: 523.25, 28: 392.00 };
+        if (pluck[s]) this.triggerPluck(now, pluck[s]);
+      }
+
+      triggerKick(t) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+        gain.gain.setValueAtTime(0.28, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.18);
+      }
+
+      triggerRim(t) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(250, t);
+        osc.frequency.exponentialRampToValueAtTime(100, t + 0.07);
+        gain.gain.setValueAtTime(0.11, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      }
+
+      triggerBass(t, freq) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.16, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.35);
+      }
+
+      triggerChord(t, freqs) {
+        freqs.forEach((f) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, t);
+          gain.gain.setValueAtTime(0.028, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.65);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.68);
+        });
+      }
+
+      triggerPluck(t, freq) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.048, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.21);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      }
+
+      playPop() {
+        this.init();
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(540, t);
+        osc.frequency.exponentialRampToValueAtTime(920, t + 0.07);
+        gain.gain.setValueAtTime(0.12, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.1);
+      }
+    }
+
+    const beatEngine = new WrappedChillBeat();
+    function toggleMusic() {
+      beatEngine.toggle();
+    }
+
+    // =========================================================================
+    // 2. 21-SLIDE STORY ENGINE & DYNAMIC MESH PALETTES
+    // =========================================================================
+    let currentSlide = 1;
+    const totalSlides = 21;
+    let isStoryPaused = false;
+    let storyProgress = 0;
+    let storyInterval = null;
+    const SLIDE_DURATION_MS = 10000;
+
+    // Build 21 Top Segmented Story Bars Dynamically
+    const progressGrid = document.getElementById('progress-grid');
+    for (let i = 1; i <= totalSlides; i++) {
+      const btn = document.createElement('button');
+      btn.setAttribute('onclick', `goToSlide(${i})`);
+      btn.setAttribute('aria-label', `Slide ${i}`);
+      btn.className = 'h-1 rounded-full bg-white/25 overflow-hidden cursor-pointer';
+      btn.innerHTML = `<div id="bar-${i}" class="h-full bg-white rounded-full w-0 shadow-[0_0_8px_#fff]"></div>`;
+      progressGrid.appendChild(btn);
+    }
+
+    const meshThemes = {
+      1:  { base: '#0B1021', b1: 'rgba(29, 185, 84, 0.55)',  b2: 'rgba(124, 58, 237, 0.60)', b3: 'rgba(6, 182, 212, 0.55)',  k: ['#1DB954', '#7C3AED', '#06B6D4', '#CCFF00'] },
+      2:  { base: '#091829', b1: 'rgba(56, 189, 248, 0.62)', b2: 'rgba(29, 185, 84, 0.52)',  b3: 'rgba(250, 204, 21, 0.48)', k: ['#38BDF8', '#1DB954', '#FACC15', '#CCFF00'] },
+      3:  { base: '#161124', b1: 'rgba(245, 158, 11, 0.58)', b2: 'rgba(124, 58, 237, 0.60)', b3: 'rgba(16, 185, 129, 0.50)', k: ['#F59E0B', '#EA580C', '#CCFF00', '#7C3AED'] },
+      4:  { base: '#1A0F1E', b1: 'rgba(245, 158, 11, 0.64)', b2: 'rgba(234, 88, 12, 0.58)',  b3: 'rgba(29, 185, 84, 0.55)',  k: ['#F59E0B', '#EA580C', '#1DB954', '#CCFF00'] },
+      5:  { base: '#0A1628', b1: 'rgba(56, 189, 248, 0.62)', b2: 'rgba(79, 70, 229, 0.62)',  b3: 'rgba(204, 255, 0, 0.42)',  k: ['#38BDF8', '#4F46E5', '#CCFF00', '#10B981'] },
+      6:  { base: '#091A2E', b1: 'rgba(2, 132, 199, 0.64)',  b2: 'rgba(79, 70, 229, 0.62)',  b3: 'rgba(16, 185, 129, 0.52)', k: ['#0284C7', '#4F46E5', '#CCFF00', '#38BDF8'] },
+      7:  { base: '#150E24', b1: 'rgba(168, 85, 247, 0.62)', b2: 'rgba(250, 204, 21, 0.52)', b3: 'rgba(244, 63, 94, 0.50)',  k: ['#A855F7', '#FACC15', '#F43F5E', '#CCFF00'] },
+      8:  { base: '#0E111A', b1: 'rgba(15, 118, 110, 0.65)', b2: 'rgba(159, 18, 57, 0.62)',  b3: 'rgba(55, 48, 163, 0.60)',  k: ['#0F766E', '#9F1239', '#3730A3', '#CCFF00'] },
+      9:  { base: '#131126', b1: 'rgba(168, 85, 247, 0.60)', b2: 'rgba(234, 179, 8, 0.50)',  b3: 'rgba(59, 130, 246, 0.55)', k: ['#A855F7', '#FACC15', '#3B82F6', '#FB7185'] },
+      10: { base: '#091A18', b1: 'rgba(16, 185, 129, 0.65)', b2: 'rgba(234, 179, 8, 0.55)',  b3: 'rgba(14, 165, 233, 0.52)', k: ['#1DB954', '#CCFF00', '#FACC15', '#38BDF8'] },
+      11: { base: '#1A0D26', b1: 'rgba(236, 72, 153, 0.62)', b2: 'rgba(99, 102, 241, 0.62)', b3: 'rgba(6, 182, 212, 0.50)',  k: ['#EC4899', '#6366F1', '#06B6D4', '#CCFF00'] },
+      12: { base: '#140F29', b1: 'rgba(99, 102, 241, 0.64)', b2: 'rgba(236, 72, 153, 0.58)', b3: 'rgba(56, 189, 248, 0.52)', k: ['#6366F1', '#EC4899', '#38BDF8', '#FDE047'] },
+      13: { base: '#0C162B', b1: 'rgba(6, 182, 212, 0.64)',  b2: 'rgba(99, 102, 241, 0.62)', b3: 'rgba(236, 72, 153, 0.55)', k: ['#06B6D4', '#6366F1', '#EC4899', '#CCFF00'] },
+      14: { base: '#1A0B24', b1: 'rgba(244, 63, 94, 0.60)',  b2: 'rgba(124, 58, 237, 0.64)', b3: 'rgba(234, 179, 8, 0.48)',  k: ['#F43F5E', '#7C3AED', '#CCFF00', '#38BDF8'] },
+      15: { base: '#1B0D18', b1: 'rgba(251, 113, 133, 0.62)',b2: 'rgba(16, 185, 129, 0.52)', b3: 'rgba(99, 102, 241, 0.52)', k: ['#FB7185', '#10B981', '#CCFF00', '#818CF8'] },
+      16: { base: '#09191F', b1: 'rgba(16, 185, 129, 0.58)', b2: 'rgba(6, 182, 212, 0.58)',  b3: 'rgba(99, 102, 241, 0.52)', k: ['#10B981', '#06B6D4', '#CCFF00', '#818CF8'] },
+      17: { base: '#150F26', b1: 'rgba(139, 92, 246, 0.64)', b2: 'rgba(236, 72, 153, 0.55)', b3: 'rgba(29, 185, 84, 0.52)',  k: ['#8B5CF6', '#EC4899', '#1DB954', '#CCFF00'] },
+      18: { base: '#0D1326', b1: 'rgba(37, 99, 235, 0.64)',  b2: 'rgba(124, 58, 237, 0.60)', b3: 'rgba(245, 158, 11, 0.48)', k: ['#2563EB', '#7C3AED', '#F59E0B', '#38BDF8'] },
+      19: { base: '#111322', b1: 'rgba(20, 184, 166, 0.58)', b2: 'rgba(168, 85, 247, 0.60)', b3: 'rgba(244, 63, 94, 0.50)',  k: ['#14B8A6', '#A855F7', '#F43F5E', '#CCFF00'] },
+      20: { base: '#190E0A', b1: 'rgba(217, 119, 6, 0.62)',  b2: 'rgba(236, 72, 153, 0.55)', b3: 'rgba(56, 189, 248, 0.55)', k: ['#D97706', '#EC4899', '#38BDF8', '#FDE047'] },
+      21: { base: '#120E24', b1: 'rgba(29, 185, 84, 0.58)',  b2: 'rgba(236, 72, 153, 0.55)', b3: 'rgba(56, 189, 248, 0.55)', k: ['#1DB954', '#EC4899', '#38BDF8', '#CCFF00'] }
+    };
+
+    function startStoryTimer() {
+      if (storyInterval) clearInterval(storyInterval);
+      storyProgress = 0;
+
+      if (currentSlide === 1) {
+        updateProgressBars();
+        return;
+      }
+
+      const tickMs = 50;
+      storyInterval = setInterval(() => {
+        if (isStoryPaused) return;
+        storyProgress += (tickMs / SLIDE_DURATION_MS) * 100;
+
+        if (storyProgress >= 100) {
+          storyProgress = 100;
+          updateProgressBars();
+          clearInterval(storyInterval);
+          if (currentSlide < totalSlides) {
+            goToSlide(currentSlide + 1);
+          }
+        } else {
+          updateProgressBars();
+        }
+      }, tickMs);
+    }
+
+    function updateProgressBars() {
+      for (let i = 1; i <= totalSlides; i++) {
+        const bar = document.getElementById(`bar-${i}`);
+        if (!bar) continue;
+        if (i < currentSlide) {
+          bar.style.width = '100%';
+        } else if (i === currentSlide) {
+          bar.style.width = `${currentSlide === 1 ? 100 : storyProgress}%`;
+        } else {
+          bar.style.width = '0%';
+        }
+      }
+    }
+
+    function toggleStoryPause(forceState = null) {
+      isStoryPaused = forceState !== null ? forceState : !isStoryPaused;
+      const icon = document.getElementById('pause-icon');
+      icon.className = isStoryPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    }
+
+    // Hold-to-pause on story main area
+    const storyMain = document.getElementById('story-main');
+    let holdTimeout = null;
+    storyMain.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('[onclick]')) return;
+      holdTimeout = setTimeout(() => toggleStoryPause(true), 180);
+    });
+    storyMain.addEventListener('pointerup', () => {
+      if (holdTimeout) {
+        clearTimeout(holdTimeout);
+        holdTimeout = null;
+      }
+    });
+
+    function startWrappedExperience() {
+      beatEngine.start();
+      beatEngine.playPop();
+      goToSlide(2);
+    }
+
+    function goToSlide(num) {
+      if (num < 1 || num > totalSlides) return;
+      beatEngine.playPop();
+
+      document.querySelectorAll('.story-slide').forEach((s) => {
+        s.classList.remove('active');
+      });
+
+      currentSlide = num;
+      const targetSlide = document.getElementById(`slide-${currentSlide}`);
+      targetSlide.classList.add('active');
+
+      // Update Mesh Gradient & Kinetic Canvas Palette
+      const theme = meshThemes[currentSlide];
+      document.getElementById('mesh-base').style.backgroundColor = theme.base;
+      document.getElementById('blob-1').style.backgroundColor = theme.b1;
+      document.getElementById('blob-2').style.backgroundColor = theme.b2;
+      document.getElementById('blob-3').style.backgroundColor = theme.b3;
+      kineticColors = theme.k;
+
+      // Slide-specific celebratory triggers
+      if (currentSlide === 10) {
+        launchConfetti();
+      }
+      if (currentSlide === 17) {
+        turbinaCardIndex = 0;
+        renderTurbinaCard();
+      }
+
+      // Update Footer Indicator
+      document.getElementById('slide-indicator').textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById('mobile-prev').disabled = currentSlide === 1;
+      document.getElementById('mobile-next').textContent = currentSlide === totalSlides ? '¡Confeti! 🎉' : 'Siguiente →';
+
+      toggleStoryPause(false);
+      startStoryTimer();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        goToSlide(currentSlide + 1);
+      } else {
+        launchConfetti();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === ' ') {
+        e.preventDefault();
+        toggleStoryPause();
+      }
+    });
+
+    function launchConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 85,
+          spread: 75,
+          origin: { y: 0.65 },
+          colors: ['#1DB954', '#CCFF00', '#38BDF8', '#FF7EB3', '#FACC15']
+        });
+      }
+    }
+
+    // =========================================================================
+    // 3. SLIDE 17: TURBINA INTERACTIVE FAN #1 CARD STACK
+    // =========================================================================
+    let turbinaCardIndex = 0;
+    const turbinaCandidates = [
+      {
+        badge: 'CANDIDATO #1 • NOMINADA',
+        icon: '💖',
+        gradient: 'from-[#EC4899] via-[#DB2777] to-[#831843]',
+        title: 'Belensita',
+        subtitle: 'La Novia Oficial',
+        desc: 'Finalista indiscutible, aunque todavía sigue revisando la solicitud de presupuesto para el PlayStation 5.'
+      },
+      {
+        badge: 'CANDIDATO #2 • NOMINADO',
+        icon: '🐶',
+        gradient: 'from-[#F59E0B] via-[#D97706] to-[#78350F]',
+        title: 'El Suerte Sin Suerte',
+        subtitle: 'El perrito fiel de mi pana',
+        desc: 'Siempre firme en las buenas y en las malas.'
+      },
+      {
+        badge: '🏆 ¡GANADOR ABSOLUTO #1!',
+        icon: '🤖',
+        gradient: 'from-[#10B981] via-[#059669] to-[#064E3B]',
+        title: '¡ChatGPT!',
+        subtitle: 'Su verdadero mejor amigo 24/7',
+        desc: 'Psicólogo, copiloto de vida, redactor de mensajes y el único que nunca le dice que no a Turbina.'
+      }
+    ];
+
+    function renderTurbinaCard() {
+      const cardEl = document.getElementById('turbina-stack-card');
+      const btnEl = document.getElementById('turbina-stack-btn');
+      if (!cardEl || !btnEl) return;
+      const item = turbinaCandidates[turbinaCardIndex];
+      const isWinner = turbinaCardIndex === 2;
+
+      cardEl.innerHTML = `
+        <div class="w-full flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full ${isWinner ? 'bg-[#1DB954] text-[#050508]' : 'bg-white/15 text-[#CCFF00]'} font-mono text-[10px] font-extrabold uppercase tracking-wider">
+            ${item.badge}
+          </span>
+          <span class="font-mono text-[10px] text-white/70 font-bold">
+            ${turbinaCardIndex + 1} / 3
+          </span>
+        </div>
+
+        <div class="my-3 flex flex-col items-center">
+          <div class="w-24 h-24 rounded-3xl album-sheen bg-gradient-to-br ${item.gradient} flex items-center justify-center text-5xl mb-3 ${isWinner ? 'animate-float-gentle' : ''}">
+            ${item.icon}
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight glass-text-shadow">
+            ${item.title}
+          </h3>
+          <span class="font-mono text-xs text-[#CCFF00] font-bold mt-0.5">
+            ${item.subtitle}
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm font-medium text-white/90 leading-relaxed max-w-xs">
+          ${item.desc}
+        </p>
+      `;
+
+      if (isWinner) {
+        btnEl.innerHTML = `<span>🎉 ¡GANADOR CONFIRMADO! (Toca para repetir cartas)</span>`;
+        btnEl.className = 'w-full liquid-btn-spotify py-3 px-4 rounded-full font-display font-extrabold text-xs uppercase tracking-wide text-[#050508] flex items-center justify-center gap-2 cursor-pointer';
+      } else {
+        btnEl.innerHTML = `<span>Toca para revelar el siguiente (${turbinaCardIndex + 1}/3) 👉</span>`;
+        btnEl.className = 'w-full liquid-pill py-3 px-4 rounded-full font-display font-extrabold text-xs sm:text-sm uppercase tracking-wide text-white flex items-center justify-center gap-2 cursor-pointer';
+      }
+    }
+
+    function advanceTurbinaStack() {
+      toggleStoryPause(true);
+      beatEngine.playPop();
+      turbinaCardIndex = (turbinaCardIndex + 1) % turbinaCandidates.length;
+      renderTurbinaCard();
+      if (turbinaCardIndex === 2) {
+        launchConfetti();
+      }
+    }
+
+    // =========================================================================
+    // 4. SLIDE 19: INTERACTIVE "TU AÑO EN NÚMEROS" REVEAL CARDS
+    // =========================================================================
+    const numbersData = {
+      1: { value: '∞', color: 'text-[#FF7EB3]', size: 'text-4xl' },
+      2: { value: '1%', color: 'text-[#38BDF8]', size: 'text-3xl' },
+      3: { value: '2 Maestrías en 1 mes', color: 'text-[#CCFF00]', size: 'text-lg sm:text-xl' },
+      4: { value: '5%', color: 'text-[#FACC15]', size: 'text-3xl' }
+    };
+
+    function revealNumberCard(id) {
+      toggleStoryPause(true);
+      beatEngine.playPop();
+      const info = numbersData[id];
+      const slot = document.getElementById(`num-val-${id}`);
+      slot.innerHTML = `<span class="font-display font-extrabold ${info.size} ${info.color} leading-tight block glass-text-shadow">${info.value}</span>`;
+
+      if (id === 3) {
+        const foot = document.getElementById('num-foot-3');
+        if (foot) foot.remove();
+      }
+    }
+
+    function revealAllNumbers() {
+      toggleStoryPause(true);
+      beatEngine.playPop();
+      [1, 2, 3, 4].forEach((id) => revealNumberCard(id));
+      launchConfetti();
+    }
+
+    // =========================================================================
+    // 5. SLIDE 21: BACKGROUND TINT SWITCHER & FULL RESET
+    // =========================================================================
+    let auraTintIdx = 0;
+    const auraTints = [
+      { base: '#120E24', b1: 'rgba(29, 185, 84, 0.58)',  b2: 'rgba(236, 72, 153, 0.55)', b3: 'rgba(56, 189, 248, 0.55)', k: ['#1DB954', '#EC4899', '#38BDF8', '#CCFF00'] },
+      { base: '#0A192F', b1: 'rgba(56, 189, 248, 0.65)', b2: 'rgba(250, 204, 21, 0.55)', b3: 'rgba(16, 185, 129, 0.58)', k: ['#38BDF8', '#FACC15', '#10B981', '#818CF8'] },
+      { base: '#1F0C1D', b1: 'rgba(244, 63, 94, 0.65)',  b2: 'rgba(168, 85, 247, 0.62)', b3: 'rgba(245, 158, 11, 0.52)', k: ['#F43F5E', '#A855F7', '#F59E0B', '#CCFF00'] }
+    ];
+
+    function cycleAuraTint() {
+      beatEngine.playPop();
+      auraTintIdx = (auraTintIdx + 1) % auraTints.length;
+      const t = auraTints[auraTintIdx];
+      document.getElementById('mesh-base').style.backgroundColor = t.base;
+      document.getElementById('blob-1').style.backgroundColor = t.b1;
+      document.getElementById('blob-2').style.backgroundColor = t.b2;
+      document.getElementById('blob-3').style.backgroundColor = t.b3;
+      kineticColors = t.k;
+    }
+
+    function resetWrapped() {
+      [1, 2, 4].forEach((id) => {
+        document.getElementById(`num-val-${id}`).innerHTML =
+          `<span class="inline-block px-2.5 py-1 rounded-full bg-white/15 font-mono text-[10px] text-white/80">👆 Toca para ver</span>`;
+      });
+
+      const card3 = document.getElementById('num-card-3');
+      card3.innerHTML = `
+        <span class="font-mono text-[9px] text-[#CCFF00] font-extrabold uppercase">CAPI • VELOCIDAD</span>
+        <div id="num-val-3" class="my-1">
+          <span class="font-display font-extrabold text-sm sm:text-base text-white leading-tight block">5 años sin hacer la tesis</span>
+        </div>
+        <p id="num-foot-3" class="text-[10px] font-mono text-[#CCFF00]/90 leading-tight">
+          👆 Toca para ver qué pasó después
+        </p>
+      `;
+
+      turbinaCardIndex = 0;
+      goToSlide(1);
+    }
+
+    // Initialize
+    updateProgressBars();
+    renderTurbinaCard();
+  </script>
+</body>
+</html>
